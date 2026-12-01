@@ -34,7 +34,12 @@ export function verifyPassword(password: string, storedHash: string): boolean {
 }
 
 function hashSessionToken(token: string): string {
-  const secret = process.env.AUTH_SECRET || "samppick-dev-secret-change-in-prod";
+  const secret = process.env.AUTH_SECRET;
+
+  if (!secret || secret.length < 32) {
+    throw new Error("AUTH_SECRET belum dikonfigurasi dengan benar.");
+  }
+
   return crypto.createHmac("sha256", secret).update(token).digest("hex");
 }
 

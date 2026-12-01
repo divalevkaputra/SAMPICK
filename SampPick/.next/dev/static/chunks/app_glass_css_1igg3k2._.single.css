@@ -1,0 +1,295 @@
+/* [project]/app/glass.css [app-client] (css) */
+:root {
+  --glass-surface: #fffdf7b8;
+  --glass-surface-strong: #fffdf7db;
+  --glass-surface-tint: linear-gradient(135deg,
+    #e8f2dec7,
+    #fdfbf4bd);
+  --glass-dark: #21372be6;
+  --glass-border: #fffc;
+  --glass-border-subtle: #91a08238;
+  --glass-shadow: 0 14px 34px -10px #1d302217,
+    0 2px 8px #1d30220a,
+    inset 0 1px 0 #ffffffe0;
+  --glass-shadow-hover: 0 20px 42px -12px #1d302224,
+    0 4px 12px #1d30220f,
+    inset 0 1px 0 #fffffff2;
+  --glass-blur: blur(18px) saturate(135%);
+}
+
+.app-shell {
+  background: radial-gradient(circle at 12% 18%, #cee0bc73 0%, #0000 42%), radial-gradient(circle at 88% 24%, #ebe1c67a 0%, #0000 40%), radial-gradient(circle at 52% 85%, #d4e5c761 0%, #0000 48%), #f3f1e8;
+}
+
+.home-shell :is(.panel, .education-banner, .pilot, .material-card, .impact-card, .pill-nav), .inner-shell :is(.panel, .order-card, .schedule-strip, .catalog-card, .quest-card, .pill-nav, .info-note, .support), .app-shell .sidebar, .app-shell .modal {
+  background: var(--glass-surface);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.journey-card, .inner-shell .wallet-balance, .inner-shell .estimate, .inner-shell .mission-top {
+  background: var(--glass-dark);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  border: 1px solid #ffffff29;
+  box-shadow: 0 18px 36px -12px #14261b4d, inset 0 1px #ffffff2e;
+}
+
+.home-shell main > .pilot {
+  background: #fffdf79e;
+  border-radius: 16px;
+  margin-top: 24px;
+  padding: 11px 18px;
+}
+
+.home-shell .dashboard-grid {
+  align-items: stretch;
+  gap: 22px;
+  margin-top: 18px;
+}
+
+.home-shell .panel {
+  border-radius: 24px;
+  flex-direction: column;
+  padding: clamp(22px, 2.2vw, 30px);
+  transition: transform .24s cubic-bezier(.2, .65, .3, 1), box-shadow .24s, border-color .24s;
+  display: flex;
+}
+
+.home-shell .panel:hover {
+  box-shadow: var(--glass-shadow-hover);
+  border-color: #fffffff2;
+}
+
+.home-shell .section-heading {
+  margin-bottom: 18px;
+}
+
+.home-shell .section-heading h2 {
+  letter-spacing: -.04em;
+  color: #21382b;
+  font-family: Baskerville, Times New Roman, serif;
+  font-size: clamp(23px, 2vw, 30px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.home-shell .section-heading p {
+  color: #546250;
+  margin-top: 5px;
+  font-size: 13px;
+}
+
+.home-shell .text-button {
+  color: #2c4e38;
+  background: #ffffff8c;
+  border: 1px solid #91a08238;
+  border-radius: 99px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.home-shell .text-button:hover {
+  color: #18382b;
+  background: #ffffffe0;
+}
+
+.home-shell .empty {
+  flex-direction: column;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  padding: 38px 20px;
+  display: flex;
+}
+
+.home-shell .empty-icon {
+  color: #2f573d;
+  background: linear-gradient(135deg, #d7e8c6b8, #ffffffb8);
+  border: 1px solid #ffffffe6;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 16px;
+  box-shadow: 0 10px 24px -6px #2c735129;
+}
+
+.home-shell .empty h3 {
+  letter-spacing: -.03em;
+  color: #21382b;
+  font-family: Baskerville, Times New Roman, serif;
+  font-size: 23px;
+  font-weight: 400;
+}
+
+.home-shell .empty p {
+  color: #556351;
+  max-width: 34ch;
+  margin: 6px auto 20px;
+  font-size: 13.5px;
+}
+
+.home-shell .button {
+  border-radius: 99px;
+  min-height: 42px;
+  padding: 10px 20px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.home-shell .button.primary {
+  color: #fffdf4;
+  background: #21382b;
+  box-shadow: 0 8px 18px -6px #21382b6b;
+}
+
+.home-shell .button.primary:hover {
+  background: #2d4c3b;
+  transform: translateY(-1px);
+}
+
+.home-shell .button.outline {
+  color: #21382b;
+  background: #ffffffa6;
+  border: 1px solid #375d4247;
+}
+
+.home-shell .button.outline:hover {
+  background: #ffffffeb;
+  border-color: #375d4273;
+}
+
+.home-shell .mission-highlight .eyebrow {
+  letter-spacing: .14em;
+  color: #4f6349;
+  margin-bottom: 6px;
+  font-size: 10px;
+}
+
+.home-shell .quest-line {
+  background: #ffffff85;
+  border: 1px solid #ffffffc7;
+  border-radius: 16px;
+  margin-bottom: 12px;
+  padding: 13px 15px;
+  transition: transform .2s, background .2s, box-shadow .2s;
+  box-shadow: 0 4px 12px #1d302208;
+}
+
+.home-shell .quest-line:hover {
+  background: #fffc;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -6px #1d302214;
+}
+
+.home-shell .quest-number {
+  color: #2f4b35;
+  background: linear-gradient(135deg, #dceacbeb, #f8fbf3eb);
+  border: 1px solid #ffffffe6;
+  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.home-shell .quest-line h3 {
+  color: #21382b;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.home-shell .quest-line p {
+  color: #556351;
+  margin: 2px 0 4px;
+  font-size: 12px;
+}
+
+.home-shell .reward-text {
+  color: #3f6e44;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.home-shell .mission-highlight .button {
+  margin-top: auto;
+  padding: 11px 18px;
+  font-size: 13px;
+}
+
+.home-shell .education-banner {
+  background: var(--glass-surface-tint);
+  box-shadow: var(--glass-shadow);
+  border: 1px solid #ffffffd9;
+  border-radius: 24px;
+  margin: 22px 0 44px;
+  padding: 22px 26px;
+  transition: transform .24s, box-shadow .24s;
+}
+
+.home-shell .education-banner:hover {
+  box-shadow: var(--glass-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.home-shell .edu-icon {
+  color: #2f573d;
+  background: #ffffffb8;
+  border: 1px solid #fffffff2;
+  border-radius: 16px;
+  width: 52px;
+  height: 52px;
+  box-shadow: 0 6px 16px #2c73511a;
+}
+
+.home-shell .education-banner h3 {
+  letter-spacing: -.03em;
+  color: #21382b;
+  margin: 4px 0 2px;
+  font-family: Baskerville, Times New Roman, serif;
+  font-size: clamp(20px, 1.7vw, 24px);
+  font-weight: 400;
+}
+
+.home-shell .education-banner p {
+  color: #4f5e4c;
+  font-size: 13.5px;
+}
+
+.home-shell .education-banner .eyebrow {
+  letter-spacing: .14em;
+  color: #4b6144;
+  font-size: 10px;
+}
+
+.inner-shell .quest-card.claimed {
+  background: linear-gradient(135deg, #e4ecd6c7, #f8faf1b8);
+}
+
+.inner-shell .support {
+  background: var(--glass-surface-tint);
+}
+
+.app-shell .modal-backdrop {
+  -webkit-backdrop-filter: blur(6px);
+  background: #16241b6b;
+}
+
+.app-shell .modal {
+  background: var(--glass-surface-strong);
+  box-shadow: 0 28px 60px -15px #111f1647, inset 0 1px #ffffffe6;
+}
+
+@media (max-width: 760px) {
+  .home-shell .education-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+
+  .home-shell .education-banner .button {
+    width: 100%;
+  }
+}
+
+/*# sourceMappingURL=app_glass_css_1igg3k2._.single.css.map*/
